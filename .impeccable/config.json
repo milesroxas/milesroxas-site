@@ -1,0 +1,15 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": ["src/app/(frontend)/globals.css"],
+        "createdAt": "2026-11-20T01:44:01.313Z",
+        "reason": "agent triage: L563 is the .prose-blocks blockquote rule (border-l-4), a typographic quote mark, not a card; predates this session (abc3603)"
+      }
+    ]
+  }
+}
