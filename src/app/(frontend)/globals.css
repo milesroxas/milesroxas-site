@@ -971,7 +971,7 @@
 
   @keyframes hero-in {
     from {
-      opacity: 0;
+      opacity: var(--hero-in-from, 0);
       filter: blur(4px);
       translate: 0 0.5rem;
     }
@@ -1004,8 +1004,18 @@
   }
   @keyframes hero-fade {
     from {
-      opacity: 0;
+      opacity: var(--hero-in-from, 0);
     }
+  }
+}
+
+/* Phones: the entrance starts at 5% opacity, not 0. Chrome never counts an
+   element painted fully transparent as the largest paint, so a title fading
+   from 0 lost to the top bar's clock, which arrives after hydration (phone
+   LCP about 6s). 5% under the blur reads the same. */
+@media (width < 48rem) {
+  :root {
+    --hero-in-from: 0.05;
   }
 }
 
