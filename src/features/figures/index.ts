@@ -8,5 +8,15 @@ export { currentLayout, LayoutBudgetError, layoutDiagram } from './layout'
 export type { GraphLayout } from './layout/types'
 export { type ChartSpec, chartSpecSchema } from './spec/chart'
 export { type DiagramSpec, diagramSpecSchema } from './spec/diagram'
-export { chartSpecJsonSchema, diagramSpecJsonSchema } from './spec/json-schema'
+export { type ExplorableSpec, explorableSpecSchema, usedNames } from './spec/explorable'
+export {
+  compileExpression,
+  EXPRESSION_CONSTANTS,
+  EXPRESSION_FUNCTIONS,
+} from './spec/expression'
+export {
+  chartSpecJsonSchema,
+  diagramSpecJsonSchema,
+  explorableSpecJsonSchema,
+} from './spec/json-schema'
 export { describeIssues, readSpec } from './spec/read'

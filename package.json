@@ -23,6 +23,7 @@
     "kill:3000": "lsof -ti:3000 | xargs kill -9 || true",
     "lint": "biome lint --write .",
     "lint:check": "biome lint .",
+    "figure": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/figure.ts",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "check": "biome check --write .",

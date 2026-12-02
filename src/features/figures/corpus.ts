@@ -250,7 +250,7 @@ export const DIAGRAM_CORPUS: Record<string, CorpusFigure<DiagramSpec>> = {
   publishSequence: {
     title: 'Publishing a look from the Studio',
     textAlternative:
-      'The editor publishes; the browser renders both posters and uploads them; the server hashes the snapshot, reuses an existing release when the hash matches, stores the release, and revalidates the pages that use the look.',
+      'The editor publishes. The browser renders both posters and uploads them. The server hashes the snapshot, reuses an existing release when the hash matches, stores the release, and revalidates the pages that use the look.',
     spec: {
       specVersion: 1,
       kind: 'sequence',

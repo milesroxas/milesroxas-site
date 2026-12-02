@@ -137,6 +137,9 @@
   --figure-3: #15936a;
   --figure-4: #b57a00;
   --figure-reference: var(--muted-foreground);
+  /* An explorable surface's height ramp, mixed in OKLab low to high. */
+  --figure-ramp-low: var(--figure-1);
+  --figure-ramp-high: var(--figure-4);
 }
 
 /* Dark palette: the visitor's dark theme, and the ground of an inverted band
@@ -3346,6 +3349,41 @@ html:active-view-transition-type(work-open) .dock {
 @keyframes figure-march {
   to {
     stroke-dashoffset: -10;
+  }
+}
+
+/* Explorable SVG view (features/figures/ui/explorable/explorable-svg.tsx):
+   one rule per face kind, fed by custom properties on each face, so the
+   markup carries two numbers instead of a color. The stroke repeats the
+   fill to close the hairline seams between neighbouring faces. */
+.explorable-quad {
+  --explorable-fill: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--figure-ramp-high) var(--h), var(--figure-ramp-low)),
+    #000 var(--d)
+  );
+  fill: var(--explorable-fill);
+  stroke: var(--explorable-fill);
+  stroke-width: 0.6px;
+  vector-effect: non-scaling-stroke;
+}
+.explorable-quad-flat {
+  --explorable-fill: color-mix(in oklab, var(--c), #000 var(--d));
+  fill: var(--explorable-fill);
+  stroke: var(--explorable-fill);
+  stroke-width: 0.6px;
+  vector-effect: non-scaling-stroke;
+}
+/* The live canvas lands over the SVG it replaces. */
+.explorable-canvas {
+  opacity: 0;
+}
+.explorable-canvas[data-ready] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explorable-canvas {
+    transition: opacity 400ms var(--ease-out-quint);
   }
 }
 

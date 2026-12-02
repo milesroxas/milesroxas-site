@@ -268,6 +268,94 @@
       }
     ]
   },
+  "bespokeFigure": {
+    "slug": "bespokeFigure",
+    "label": "Bespoke figure",
+    "fields": [
+      {
+        "name": "figure",
+        "label": "Figure",
+        "description": "The figure's id in the code registry. Available: streak-curl-vs-gradient-v1 (Streak Field: curl versus gradient), streak-dash-anatomy-v1 (Streak Field: dash anatomy).",
+        "control": "text"
+      },
+      {
+        "name": "title",
+        "label": "Title",
+        "description": "Says what the figure shows. Shown above it and used as its heading.",
+        "control": "text"
+      },
+      {
+        "name": "textAlternative",
+        "label": "Text Alternative",
+        "description": "What the figure shows and the takeaway, in plain sentences. Read aloud by screen readers and indexed for search and Ask, so write it for someone who cannot see the figure.",
+        "control": "text"
+      },
+      {
+        "name": "caption",
+        "label": "Caption",
+        "description": "Optional line under the figure: context, method, a caveat.",
+        "control": "text"
+      },
+      {
+        "name": "dataSource",
+        "label": "Source",
+        "description": "Optional attribution under the caption.",
+        "control": "none"
+      },
+      {
+        "name": "width",
+        "label": "Width",
+        "description": "How wide the drawing runs: the reading column, that column plus one each side, or all eight. Wide keeps the title, caption and description on the reading column.",
+        "control": "select",
+        "options": [
+          {
+            "label": "Text column",
+            "value": "text"
+          },
+          {
+            "label": "Wide",
+            "value": "wide"
+          },
+          {
+            "label": "Full",
+            "value": "full"
+          }
+        ],
+        "defaultValue": "wide"
+      },
+      {
+        "name": "theme",
+        "label": "Theme",
+        "description": "Flips this band against its neighbours. \"Default\" follows the visitor's light or dark preference; \"Inverted\" paints the opposite of it.",
+        "control": "select",
+        "options": [
+          {
+            "label": "Default",
+            "value": "default"
+          },
+          {
+            "label": "Inverted",
+            "value": "inverted"
+          },
+          {
+            "label": "Neutral",
+            "value": "neutral"
+          },
+          {
+            "label": "Brand",
+            "value": "brand"
+          }
+        ],
+        "defaultValue": "default"
+      },
+      {
+        "name": "props",
+        "label": "Props",
+        "description": "Optional starting values. Each figure documents its own (pnpm figure list); leave empty for its defaults.",
+        "control": "none"
+      }
+    ]
+  },
   "callout": {
     "slug": "callout",
     "label": "Call Out",
@@ -1152,6 +1240,88 @@
         "name": "spec",
         "label": "Spec",
         "description": "A flow, state, sequence or timeline. Say what connects to what; positions are computed when you save. The editor flags anything the spec does not allow as you type.",
+        "control": "none"
+      }
+    ]
+  },
+  "explorable": {
+    "slug": "explorable",
+    "label": "Explorable",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "description": "Says what the figure shows. Shown above it and used as its heading.",
+        "control": "text"
+      },
+      {
+        "name": "textAlternative",
+        "label": "Text Alternative",
+        "description": "What the figure shows and the takeaway, in plain sentences. Read aloud by screen readers and indexed for search and Ask, so write it for someone who cannot see the figure.",
+        "control": "text"
+      },
+      {
+        "name": "caption",
+        "label": "Caption",
+        "description": "Optional line under the figure: context, method, a caveat.",
+        "control": "text"
+      },
+      {
+        "name": "dataSource",
+        "label": "Source",
+        "description": "Optional attribution under the caption.",
+        "control": "none"
+      },
+      {
+        "name": "width",
+        "label": "Width",
+        "description": "How wide the drawing runs: the reading column, that column plus one each side, or all eight. Wide keeps the title, caption and description on the reading column.",
+        "control": "select",
+        "options": [
+          {
+            "label": "Text column",
+            "value": "text"
+          },
+          {
+            "label": "Wide",
+            "value": "wide"
+          },
+          {
+            "label": "Full",
+            "value": "full"
+          }
+        ],
+        "defaultValue": "wide"
+      },
+      {
+        "name": "theme",
+        "label": "Theme",
+        "description": "Flips this band against its neighbours. \"Default\" follows the visitor's light or dark preference; \"Inverted\" paints the opposite of it.",
+        "control": "select",
+        "options": [
+          {
+            "label": "Default",
+            "value": "default"
+          },
+          {
+            "label": "Inverted",
+            "value": "inverted"
+          },
+          {
+            "label": "Neutral",
+            "value": "neutral"
+          },
+          {
+            "label": "Brand",
+            "value": "brand"
+          }
+        ],
+        "defaultValue": "default"
+      },
+      {
+        "name": "spec",
+        "label": "Spec",
+        "description": "A 3D scene the reader turns and tunes: surfaces, curves, points, bars, paths and vector fields from expressions or data, sliders for params, and a guided tour. Start from an example: pnpm figure example.",
         "control": "none"
       }
     ]

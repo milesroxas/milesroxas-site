@@ -313,6 +313,8 @@ export interface Page {
     | CodeBlock
     | ChartBlock
     | DiagramBlock
+    | ExplorableBlock
+    | BespokeFigureBlock
     | FaqBlock
     | CarouselBlock
     | CarouselTabsBlock
@@ -470,6 +472,8 @@ export interface Post {
         | CodeBlock
         | ChartBlock
         | DiagramBlock
+        | ExplorableBlock
+        | BespokeFigureBlock
         | FaqBlock
         | CarouselBlock
         | CarouselTabsBlock
@@ -893,6 +897,8 @@ export interface PostSectionBlock {
         | CodeBlock
         | ChartBlock
         | DiagramBlock
+        | ExplorableBlock
+        | BespokeFigureBlock
         | FaqBlock
         | CarouselBlock
         | CarouselTabsBlock
@@ -4358,6 +4364,10199 @@ export interface DiagramBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExplorableBlock".
+ */
+export interface ExplorableBlock {
+  /**
+   * Says what the figure shows. Shown above it and used as its heading.
+   */
+  title?: string | null;
+  /**
+   * What the figure shows and the takeaway, in plain sentences. Read aloud by screen readers and indexed for search and Ask, so write it for someone who cannot see the figure.
+   */
+  textAlternative: string;
+  /**
+   * Optional line under the figure: context, method, a caveat.
+   */
+  caption?: string | null;
+  /**
+   * Optional attribution under the caption.
+   */
+  dataSource?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  /**
+   * How wide the drawing runs: the reading column, that column plus one each side, or all eight. Wide keeps the title, caption and description on the reading column.
+   */
+  width?: ('text' | 'wide' | 'full') | null;
+  /**
+   * Flips this band against its neighbours. "Default" follows the visitor's light or dark preference; "Inverted" paints the opposite of it.
+   */
+  theme?: ('default' | 'inverted' | 'neutral' | 'brand') | null;
+  spec: {
+    specVersion: 1;
+    axes: {
+      x: {
+        /**
+         * Axis name with its unit, e.g. "Learning rate" or "Height (m)".
+         */
+        label: string;
+        /**
+         * [min, max] of the data on this axis. The box spans exactly this.
+         *
+         * @minItems 2
+         * @maxItems 2
+         */
+        domain: [number, number];
+        /**
+         * Named ticks, e.g. weekdays on a bars axis. Omitted: five even numeric ticks.
+         *
+         * @maxItems 12
+         */
+        ticks?:
+          | []
+          | [
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ];
+      };
+      y: {
+        /**
+         * Axis name with its unit, e.g. "Learning rate" or "Height (m)".
+         */
+        label: string;
+        /**
+         * [min, max] of the data on this axis. The box spans exactly this.
+         *
+         * @minItems 2
+         * @maxItems 2
+         */
+        domain: [number, number];
+        /**
+         * Named ticks, e.g. weekdays on a bars axis. Omitted: five even numeric ticks.
+         *
+         * @maxItems 12
+         */
+        ticks?:
+          | []
+          | [
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ];
+      };
+      z: {
+        /**
+         * Axis name with its unit, e.g. "Learning rate" or "Height (m)".
+         */
+        label: string;
+        /**
+         * Set it whenever a param changes the heights, so the box does not rescale while the reader drags. Omitted: fitted to the first view.
+         *
+         * @minItems 2
+         * @maxItems 2
+         */
+        domain?: [number, number];
+        /**
+         * Named ticks, e.g. weekdays on a bars axis. Omitted: five even numeric ticks.
+         *
+         * @maxItems 12
+         */
+        ticks?:
+          | []
+          | [
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ]
+          | [
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              },
+              {
+                value: number;
+                label: string;
+              }
+            ];
+      };
+    };
+    /**
+     * Sliders the reader drags. Expressions read them by id.
+     *
+     * @maxItems 6
+     */
+    params?:
+      | []
+      | [
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          }
+        ]
+      | [
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          }
+        ]
+      | [
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          }
+        ]
+      | [
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          }
+        ]
+      | [
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          }
+        ]
+      | [
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          },
+          {
+            /**
+             * Name expressions read, e.g. "rate" or "stepSize".
+             */
+            id: string;
+            /**
+             * Slider label the reader sees.
+             */
+            label: string;
+            min: number;
+            max: number;
+            /**
+             * Starting value, inside [min, max].
+             */
+            value: number;
+            /**
+             * Slider increment. Omitted: (max - min) / 100.
+             */
+            step?: number;
+            /**
+             * Printed after the value, e.g. "ms" or "°".
+             */
+            unit?: string;
+          }
+        ];
+    /**
+     * @minItems 1
+     * @maxItems 6
+     */
+    layers:
+      | [
+          | {
+              type: 'surface';
+              /**
+               * Referenced by the tour, paths, vectors and markers.
+               */
+              id: string;
+              /**
+               * Name in the legend, where the reader can show and hide the layer.
+               */
+              label: string;
+              /**
+               * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+               */
+              z: number | string;
+              /**
+               * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+               */
+              resolution?: number;
+              /**
+               * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+               */
+              contours?: number;
+              /**
+               * height: tinted by height (default). flat: one series color, for comparing surfaces.
+               */
+              shading?: 'height' | 'flat';
+              /**
+               * Below 1 shows what is under it.
+               */
+              opacity?: number;
+              /**
+               * Series slot 1 to 4. Omitted: the next free slot in layer order.
+               */
+              color?: 1 | 2 | 3 | 4;
+            }
+          | {
+              type: 'curve';
+              /**
+               * Referenced by the tour, paths, vectors and markers.
+               */
+              id: string;
+              /**
+               * Name in the legend, where the reader can show and hide the layer.
+               */
+              label: string;
+              /**
+               * x as an expression of t and params.
+               */
+              x: number | string;
+              /**
+               * y as an expression of t and params.
+               */
+              y: number | string;
+              /**
+               * z as an expression of t and params.
+               */
+              z: number | string;
+              /**
+               * [start, end] of t.
+               *
+               * @minItems 2
+               * @maxItems 2
+               */
+              t: [number, number];
+              /**
+               * Omitted: 200.
+               */
+              samples?: number;
+              /**
+               * Series slot 1 to 4. Omitted: the next free slot in layer order.
+               */
+              color?: 1 | 2 | 3 | 4;
+            }
+          | {
+              type: 'points';
+              /**
+               * Referenced by the tour, paths, vectors and markers.
+               */
+              id: string;
+              /**
+               * Name in the legend, where the reader can show and hide the layer.
+               */
+              label: string;
+              /**
+               * @minItems 1
+               * @maxItems 1500
+               */
+              points: [
+                {
+                  x: number;
+                  y: number;
+                  z: number;
+                  /**
+                   * A group id from this layer's groups.
+                   */
+                  group?: string;
+                  /**
+                   * Shown on hover.
+                   */
+                  label?: string;
+                },
+                ...{
+                  x: number;
+                  y: number;
+                  z: number;
+                  /**
+                   * A group id from this layer's groups.
+                   */
+                  group?: string;
+                  /**
+                   * Shown on hover.
+                   */
+                  label?: string;
+                }[]
+              ];
+              /**
+               * Each group takes its own series color and legend entry.
+               *
+               * @maxItems 4
+               */
+              groups?:
+                | []
+                | [
+                    {
+                      id: string;
+                      label: string;
+                    }
+                  ]
+                | [
+                    {
+                      id: string;
+                      label: string;
+                    },
+                    {
+                      id: string;
+                      label: string;
+                    }
+                  ]
+                | [
+                    {
+                      id: string;
+                      label: string;
+                    },
+                    {
+                      id: string;
+                      label: string;
+                    },
+                    {
+                      id: string;
+                      label: string;
+                    }
+                  ]
+                | [
+                    {
+                      id: string;
+                      label: string;
+                    },
+                    {
+                      id: string;
+                      label: string;
+                    },
+                    {
+                      id: string;
+                      label: string;
+                    },
+                    {
+                      id: string;
+                      label: string;
+                    }
+                  ];
+              /**
+               * Series slot 1 to 4. Omitted: the next free slot in layer order.
+               */
+              color?: 1 | 2 | 3 | 4;
+            }
+          | {
+              type: 'bars';
+              /**
+               * Referenced by the tour, paths, vectors and markers.
+               */
+              id: string;
+              /**
+               * Name in the legend, where the reader can show and hide the layer.
+               */
+              label: string;
+              /**
+               * One column per entry, standing on the floor at (x, y), z tall.
+               *
+               * @minItems 1
+               * @maxItems 400
+               */
+              bars: [
+                {
+                  x: number;
+                  y: number;
+                  z: number;
+                  label?: string;
+                },
+                ...{
+                  x: number;
+                  y: number;
+                  z: number;
+                  label?: string;
+                }[]
+              ];
+              /**
+               * Series slot 1 to 4. Omitted: the next free slot in layer order.
+               */
+              color?: 1 | 2 | 3 | 4;
+            }
+          | {
+              type: 'path';
+              /**
+               * Referenced by the tour, paths, vectors and markers.
+               */
+              id: string;
+              /**
+               * Name in the legend, where the reader can show and hide the layer.
+               */
+              label: string;
+              /**
+               * The surface layer the path walks on.
+               */
+              on: string;
+              start: {
+                /**
+                 * Start x, from params.
+                 */
+                x: number | string;
+                /**
+                 * Start y, from params.
+                 */
+                y: number | string;
+              };
+              /**
+               * One iteration. dzdx and dzdy are the surface slope at the current point.
+               */
+              next: {
+                /**
+                 * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                 */
+                x: number | string;
+                /**
+                 * Next y, same names.
+                 */
+                y: number | string;
+              };
+              /**
+               * How many steps, from params; capped at 200.
+               */
+              iterations: number | string;
+              /**
+               * Series slot 1 to 4. Omitted: the next free slot in layer order.
+               */
+              color?: 1 | 2 | 3 | 4;
+            }
+          | {
+              type: 'vectors';
+              /**
+               * Referenced by the tour, paths, vectors and markers.
+               */
+              id: string;
+              /**
+               * Name in the legend, where the reader can show and hide the layer.
+               */
+              label: string;
+              /**
+               * Arrow x component from x, y, z and params.
+               */
+              u: number | string;
+              /**
+               * Arrow y component.
+               */
+              v: number | string;
+              /**
+               * Arrow z component. Omitted: 0, arrows lie flat.
+               */
+              w?: number | string;
+              /**
+               * A surface layer the arrows sit on. Omitted: they sit at `level`.
+               */
+              on?: string;
+              /**
+               * Height of the arrow plane when not on a surface. Omitted: the floor.
+               */
+              level?: number | string;
+              /**
+               * Arrows per side. Omitted: 10.
+               */
+              density?: number;
+              /**
+               * Series slot 1 to 4. Omitted: the next free slot in layer order.
+               */
+              color?: 1 | 2 | 3 | 4;
+            }
+        ]
+      | [
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          )
+        ]
+      | [
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          )
+        ]
+      | [
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          )
+        ]
+      | [
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          )
+        ]
+      | [
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          ),
+          (
+            | {
+                type: 'surface';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Height as an expression of x, y and params, e.g. "sin(x) * cos(y) * amp".
+                 */
+                z: number | string;
+                /**
+                 * Grid cells per side. Omitted: 64. Raise only for sharp detail.
+                 */
+                resolution?: number;
+                /**
+                 * Contour lines drawn on the surface, evenly spaced in height. Omitted: none.
+                 */
+                contours?: number;
+                /**
+                 * height: tinted by height (default). flat: one series color, for comparing surfaces.
+                 */
+                shading?: 'height' | 'flat';
+                /**
+                 * Below 1 shows what is under it.
+                 */
+                opacity?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'curve';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * x as an expression of t and params.
+                 */
+                x: number | string;
+                /**
+                 * y as an expression of t and params.
+                 */
+                y: number | string;
+                /**
+                 * z as an expression of t and params.
+                 */
+                z: number | string;
+                /**
+                 * [start, end] of t.
+                 *
+                 * @minItems 2
+                 * @maxItems 2
+                 */
+                t: [number, number];
+                /**
+                 * Omitted: 200.
+                 */
+                samples?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'points';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * @minItems 1
+                 * @maxItems 1500
+                 */
+                points: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    /**
+                     * A group id from this layer's groups.
+                     */
+                    group?: string;
+                    /**
+                     * Shown on hover.
+                     */
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Each group takes its own series color and legend entry.
+                 *
+                 * @maxItems 4
+                 */
+                groups?:
+                  | []
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ]
+                  | [
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      },
+                      {
+                        id: string;
+                        label: string;
+                      }
+                    ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'bars';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * One column per entry, standing on the floor at (x, y), z tall.
+                 *
+                 * @minItems 1
+                 * @maxItems 400
+                 */
+                bars: [
+                  {
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  },
+                  ...{
+                    x: number;
+                    y: number;
+                    z: number;
+                    label?: string;
+                  }[]
+                ];
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'path';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * The surface layer the path walks on.
+                 */
+                on: string;
+                start: {
+                  /**
+                   * Start x, from params.
+                   */
+                  x: number | string;
+                  /**
+                   * Start y, from params.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * One iteration. dzdx and dzdy are the surface slope at the current point.
+                 */
+                next: {
+                  /**
+                   * Next x from x, y, z, i, dzdx, dzdy and params, e.g. "x - rate * dzdx".
+                   */
+                  x: number | string;
+                  /**
+                   * Next y, same names.
+                   */
+                  y: number | string;
+                };
+                /**
+                 * How many steps, from params; capped at 200.
+                 */
+                iterations: number | string;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+            | {
+                type: 'vectors';
+                /**
+                 * Referenced by the tour, paths, vectors and markers.
+                 */
+                id: string;
+                /**
+                 * Name in the legend, where the reader can show and hide the layer.
+                 */
+                label: string;
+                /**
+                 * Arrow x component from x, y, z and params.
+                 */
+                u: number | string;
+                /**
+                 * Arrow y component.
+                 */
+                v: number | string;
+                /**
+                 * Arrow z component. Omitted: 0, arrows lie flat.
+                 */
+                w?: number | string;
+                /**
+                 * A surface layer the arrows sit on. Omitted: they sit at `level`.
+                 */
+                on?: string;
+                /**
+                 * Height of the arrow plane when not on a surface. Omitted: the floor.
+                 */
+                level?: number | string;
+                /**
+                 * Arrows per side. Omitted: 10.
+                 */
+                density?: number;
+                /**
+                 * Series slot 1 to 4. Omitted: the next free slot in layer order.
+                 */
+                color?: 1 | 2 | 3 | 4;
+              }
+          )
+        ];
+    /**
+     * @maxItems 8
+     */
+    markers?:
+      | []
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ]
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ]
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ]
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ]
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ]
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ]
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ]
+      | [
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          },
+          {
+            id: string;
+            /**
+             * Name printed beside the marker and in the live readout.
+             */
+            label: string;
+            /**
+             * A path layer: the marker sits on its last point.
+             */
+            follows?: string;
+            /**
+             * A surface layer: the marker sits on it at (x, y).
+             */
+            on?: string;
+            /**
+             * x from params.
+             */
+            x?: number | string;
+            /**
+             * y from params.
+             */
+            y?: number | string;
+            /**
+             * z from params. Not used with on or follows.
+             */
+            z?: number | string;
+          }
+        ];
+    /**
+     * The opening view.
+     */
+    camera?: {
+      /**
+       * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+       */
+      azimuth?: number;
+      /**
+       * Degrees above the floor. 90 looks straight down. Omitted: 28.
+       */
+      elevation?: number;
+      /**
+       * Omitted: 1.
+       */
+      zoom?: number;
+    };
+    /**
+     * Guided stops. The figure opens on the first, so its set and camera are the starting state.
+     *
+     * @maxItems 8
+     */
+    tour?:
+      | []
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ]
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ]
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ]
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ]
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ]
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ]
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ]
+      | [
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          },
+          {
+            /**
+             * What this stop shows, e.g. "Too large a step overshoots".
+             */
+            title: string;
+            /**
+             * One or two sentences: what to look at and why it matters.
+             */
+            body: string;
+            /**
+             * Param values this stop moves to, by param id. A stop is absolute: a param it omits returns to its own `value`. The values ease into place.
+             */
+            set?: {
+              [k: string]: number;
+            };
+            camera?: {
+              /**
+               * Degrees around the vertical axis. 0 looks along +y. Omitted: -35.
+               */
+              azimuth?: number;
+              /**
+               * Degrees above the floor. 90 looks straight down. Omitted: 28.
+               */
+              elevation?: number;
+              /**
+               * Omitted: 1.
+               */
+              zoom?: number;
+            };
+            /**
+             * Layer ids visible at this stop. Omitted: every layer.
+             */
+            show?: string[];
+          }
+        ];
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'explorable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BespokeFigureBlock".
+ */
+export interface BespokeFigureBlock {
+  /**
+   * The figure's id in the code registry. Available: streak-curl-vs-gradient-v1 (Streak Field: curl versus gradient), streak-dash-anatomy-v1 (Streak Field: dash anatomy).
+   */
+  figure: string;
+  /**
+   * Says what the figure shows. Shown above it and used as its heading.
+   */
+  title?: string | null;
+  /**
+   * What the figure shows and the takeaway, in plain sentences. Read aloud by screen readers and indexed for search and Ask, so write it for someone who cannot see the figure.
+   */
+  textAlternative?: string | null;
+  /**
+   * Optional line under the figure: context, method, a caveat.
+   */
+  caption?: string | null;
+  /**
+   * Optional attribution under the caption.
+   */
+  dataSource?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  /**
+   * How wide the drawing runs: the reading column, that column plus one each side, or all eight. Wide keeps the title, caption and description on the reading column.
+   */
+  width?: ('text' | 'wide' | 'full') | null;
+  /**
+   * Flips this band against its neighbours. "Default" follows the visitor's light or dark preference; "Inverted" paints the opposite of it.
+   */
+  theme?: ('default' | 'inverted' | 'neutral' | 'brand') | null;
+  /**
+   * Optional starting values. Each figure documents its own (pnpm figure list); leave empty for its defaults.
+   */
+  props?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'bespokeFigure';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "FaqBlock".
  */
 export interface FaqBlock {
@@ -4880,6 +15079,8 @@ export interface Work {
     | CodeBlock
     | ChartBlock
     | DiagramBlock
+    | ExplorableBlock
+    | BespokeFigureBlock
     | FaqBlock
     | CarouselBlock
     | CarouselTabsBlock
@@ -5012,6 +15213,8 @@ export interface WorkSectionBlock {
         | CodeBlock
         | ChartBlock
         | DiagramBlock
+        | ExplorableBlock
+        | BespokeFigureBlock
         | FaqBlock
         | CarouselBlock
         | CarouselTabsBlock
@@ -5693,6 +15896,8 @@ export interface PageSectionBlock {
         | CodeBlock
         | ChartBlock
         | DiagramBlock
+        | ExplorableBlock
+        | BespokeFigureBlock
         | FaqBlock
         | CarouselBlock
         | CarouselTabsBlock
@@ -6396,6 +16601,8 @@ export interface PagesSelect<T extends boolean = true> {
         code?: T | CodeBlockSelect<T>;
         chart?: T | ChartBlockSelect<T>;
         diagram?: T | DiagramBlockSelect<T>;
+        explorable?: T | ExplorableBlockSelect<T>;
+        bespokeFigure?: T | BespokeFigureBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         carousel?: T | CarouselBlockSelect<T>;
         carouselTabs?: T | CarouselTabsBlockSelect<T>;
@@ -6477,6 +16684,8 @@ export interface PageSectionBlockSelect<T extends boolean = true> {
         code?: T | CodeBlockSelect<T>;
         chart?: T | ChartBlockSelect<T>;
         diagram?: T | DiagramBlockSelect<T>;
+        explorable?: T | ExplorableBlockSelect<T>;
+        bespokeFigure?: T | BespokeFigureBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         carousel?: T | CarouselBlockSelect<T>;
         carouselTabs?: T | CarouselTabsBlockSelect<T>;
@@ -6777,6 +16986,47 @@ export interface DiagramBlockSelect<T extends boolean = true> {
   theme?: T;
   spec?: T;
   geometry?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExplorableBlock_select".
+ */
+export interface ExplorableBlockSelect<T extends boolean = true> {
+  title?: T;
+  textAlternative?: T;
+  caption?: T;
+  dataSource?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  width?: T;
+  theme?: T;
+  spec?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BespokeFigureBlock_select".
+ */
+export interface BespokeFigureBlockSelect<T extends boolean = true> {
+  figure?: T;
+  title?: T;
+  textAlternative?: T;
+  caption?: T;
+  dataSource?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  width?: T;
+  theme?: T;
+  props?: T;
   id?: T;
   blockName?: T;
 }
@@ -7316,6 +17566,8 @@ export interface PostsSelect<T extends boolean = true> {
         code?: T | CodeBlockSelect<T>;
         chart?: T | ChartBlockSelect<T>;
         diagram?: T | DiagramBlockSelect<T>;
+        explorable?: T | ExplorableBlockSelect<T>;
+        bespokeFigure?: T | BespokeFigureBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         carousel?: T | CarouselBlockSelect<T>;
         carouselTabs?: T | CarouselTabsBlockSelect<T>;
@@ -7390,6 +17642,8 @@ export interface PostSectionBlockSelect<T extends boolean = true> {
         code?: T | CodeBlockSelect<T>;
         chart?: T | ChartBlockSelect<T>;
         diagram?: T | DiagramBlockSelect<T>;
+        explorable?: T | ExplorableBlockSelect<T>;
+        bespokeFigure?: T | BespokeFigureBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         carousel?: T | CarouselBlockSelect<T>;
         carouselTabs?: T | CarouselTabsBlockSelect<T>;
@@ -7441,6 +17695,8 @@ export interface WorksSelect<T extends boolean = true> {
         code?: T | CodeBlockSelect<T>;
         chart?: T | ChartBlockSelect<T>;
         diagram?: T | DiagramBlockSelect<T>;
+        explorable?: T | ExplorableBlockSelect<T>;
+        bespokeFigure?: T | BespokeFigureBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         carousel?: T | CarouselBlockSelect<T>;
         carouselTabs?: T | CarouselTabsBlockSelect<T>;
@@ -7514,6 +17770,8 @@ export interface WorkSectionBlockSelect<T extends boolean = true> {
         code?: T | CodeBlockSelect<T>;
         chart?: T | ChartBlockSelect<T>;
         diagram?: T | DiagramBlockSelect<T>;
+        explorable?: T | ExplorableBlockSelect<T>;
+        bespokeFigure?: T | BespokeFigureBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         carousel?: T | CarouselBlockSelect<T>;
         carouselTabs?: T | CarouselTabsBlockSelect<T>;
@@ -8291,6 +18549,8 @@ export interface Home {
     | CodeBlock
     | ChartBlock
     | DiagramBlock
+    | ExplorableBlock
+    | BespokeFigureBlock
     | FaqBlock
     | CarouselBlock
     | CarouselTabsBlock
@@ -8629,6 +18889,8 @@ export interface HomeSelect<T extends boolean = true> {
         code?: T | CodeBlockSelect<T>;
         chart?: T | ChartBlockSelect<T>;
         diagram?: T | DiagramBlockSelect<T>;
+        explorable?: T | ExplorableBlockSelect<T>;
+        bespokeFigure?: T | BespokeFigureBlockSelect<T>;
         faq?: T | FaqBlockSelect<T>;
         carousel?: T | CarouselBlockSelect<T>;
         carouselTabs?: T | CarouselTabsBlockSelect<T>;

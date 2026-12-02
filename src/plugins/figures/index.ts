@@ -5,17 +5,26 @@ import {
   type Plugin,
   ValidationError,
 } from 'payload'
+import { BespokeFigureBlockConfig } from '@/blocks/figures/bespoke/config'
 import { Chart } from '@/blocks/figures/chart/config'
 import { Diagram } from '@/blocks/figures/diagram/config'
+import { Explorable } from '@/blocks/figures/explorable/config'
 import {
   chartSpecSchema,
   currentLayout,
   describeIssues,
   diagramSpecSchema,
+  explorableSpecSchema,
   LayoutBudgetError,
   layoutDiagram,
   readSpec,
 } from '@/features/figures'
+import {
+  BESPOKE_FIGURE_IDS,
+  BESPOKE_FIGURES,
+  bespokePropsSchema,
+  isBespokeFigureId,
+} from '@/features/figures/bespoke/definitions'
 
 /**
  * Figures at the document boundary (docs/figures.md). The blocks are declared
@@ -38,7 +47,12 @@ import {
  * last good layout; the page renders it defensively either way.
  */
 
-const FIGURE_SLUGS: ReadonlySet<string> = new Set([Chart.slug, Diagram.slug])
+const FIGURE_SLUGS: ReadonlySet<string> = new Set([
+  Chart.slug,
+  Diagram.slug,
+  Explorable.slug,
+  BespokeFigureBlockConfig.slug,
+])
 
 type FigureBlock = Record<string, unknown> & { blockType: string; id?: string }
 type Found = { block: FigureBlock; path: string }
@@ -91,6 +105,31 @@ const processChart = (found: Found, errors: FieldError[]) => {
   else found.block.spec = spec
 }
 
+const processExplorable = (found: Found, errors: FieldError[]) => {
+  requireTextAlternative(found, errors)
+  const { issues, spec } = readSpec(explorableSpecSchema, found.block.spec)
+  if (issues) errors.push({ message: describeIssues(issues), path: `${found.path}.spec` })
+  else found.block.spec = spec
+}
+
+/** The registry's text alternative stands in for an empty one, so every bespoke figure is indexed. */
+const processBespoke = ({ block, path }: Found, errors: FieldError[]) => {
+  const { figure } = block
+  if (!isBespokeFigureId(figure)) {
+    errors.push({
+      message: `must be a registered figure id: ${BESPOKE_FIGURE_IDS.join(', ')}`,
+      path: `${path}.figure`,
+    })
+    return
+  }
+  if (isBlank(block.textAlternative))
+    block.textAlternative = BESPOKE_FIGURES[figure].textAlternative
+  if (block.props === null || block.props === undefined) return
+  const { issues, spec } = readSpec(bespokePropsSchema(figure), block.props)
+  if (issues) errors.push({ message: describeIssues(issues), path: `${path}.props` })
+  else block.props = spec
+}
+
 const processDiagram = async (
   found: Found,
   previous: ReadonlyMap<string, FigureBlock>,
@@ -131,7 +170,10 @@ const processFigures: CollectionBeforeChangeHook = async ({
   )
   const errors: FieldError[] = []
   for (const found of figures) {
-    if (found.block.blockType === Chart.slug) processChart(found, errors)
+    const { blockType } = found.block
+    if (blockType === Chart.slug) processChart(found, errors)
+    else if (blockType === Explorable.slug) processExplorable(found, errors)
+    else if (blockType === BespokeFigureBlockConfig.slug) processBespoke(found, errors)
     else await processDiagram(found, previous, errors)
   }
 

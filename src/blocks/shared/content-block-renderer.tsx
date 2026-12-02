@@ -10,8 +10,10 @@ import { FaqBlock } from '@/blocks/faq/Component'
 import { FeatureHeadingOffsetBlock } from '@/blocks/feature/HeadingOffset/Component'
 import { FeatureImageStatementBlock } from '@/blocks/feature/ImageStatement/Component'
 import { FeatureTabsBlock } from '@/blocks/feature/Tabs/Component'
+import { BespokeFigureBlock } from '@/blocks/figures/bespoke/Component'
 import { ChartBlock } from '@/blocks/figures/chart/Component'
 import { DiagramBlock } from '@/blocks/figures/diagram/Component'
+import { ExplorableBlock } from '@/blocks/figures/explorable/Component'
 import { FullMediaBlock } from '@/blocks/full-media/Component'
 import { ImagePairBlock } from '@/blocks/image-pair/Component'
 import { InsightListBlock } from '@/blocks/insight-list/Component'
@@ -43,6 +45,7 @@ export type ContentBlockComponents = Record<string, React.ComponentType<never>>
  */
 export const sectionChildComponents = {
   appDownload: AppDownloadBlock,
+  bespokeFigure: BespokeFigureBlock,
   caption: CaptionBlock,
   carousel: CarouselBlock,
   carouselSplit: CarouselSplitBlock,
@@ -51,6 +54,7 @@ export const sectionChildComponents = {
   code: CodeSectionBlock,
   ctaLink: CtaLinkBlock,
   diagram: DiagramBlock,
+  explorable: ExplorableBlock,
   faq: FaqBlock,
   featureHeadingOffset: FeatureHeadingOffsetBlock,
   featureImageStatement: FeatureImageStatementBlock,

@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { sectionBlock } from '@/blocks/section/config'
 import { figureBlocks } from '@/blocks/shared/section-blocks'
 import { type DiagramSpec, type GraphLayout, layoutDiagram } from '@/features/figures'
+import { BESPOKE_FIGURES } from '@/features/figures/bespoke/definitions'
 import { CHART_CORPUS, DIAGRAM_CORPUS } from '@/features/figures/corpus'
+import { EXPLORABLE_CORPUS } from '@/features/figures/explorable-corpus'
 import { figuresPlugin } from './index'
 
 const Section = sectionBlock({ blocks: figureBlocks, interfaceName: 'TestSection' })
@@ -99,5 +101,42 @@ describe('figuresPlugin', () => {
     const data = { layout: [{ ...diagram, spec: { ...flow?.spec, edges: [] } }] }
     await save(data, { autosave: true, originalDoc: { layout: [{ ...diagram, geometry: saved }] } })
     expect((data.layout[0] as { geometry?: unknown }).geometry).toEqual(saved)
+  })
+
+  it('checks an explorable spec on a draft save and stores it parsed', async () => {
+    const example = EXPLORABLE_CORPUS.gradientDescent
+    const broken = { ...example?.spec, params: [] }
+    await expect(
+      save({ layout: [{ blockType: 'explorable', ...example, spec: broken }] }),
+    ).rejects.toThrow(
+      /layout\.0\.spec \(layers\[0\]\.z: unknown name|layout\.0\.spec \(layers\[1\]\.start\.x: unknown name "startX"/,
+    )
+    const data = {
+      layout: [{ blockType: 'explorable', ...example, spec: JSON.stringify(example?.spec) }],
+    }
+    await save(data)
+    expect(data.layout[0]?.spec).toEqual(example?.spec)
+  })
+
+  it("fills a bespoke figure's empty description from the registry and checks its props", async () => {
+    const data = {
+      layout: [
+        { blockType: 'bespokeFigure', figure: 'streak-dash-anatomy-v1', props: { tail: 0.2 } },
+      ],
+    }
+    await save(data)
+    expect((data.layout[0] as { textAlternative?: string }).textAlternative).toBe(
+      BESPOKE_FIGURES['streak-dash-anatomy-v1'].textAlternative,
+    )
+    await expect(
+      save({
+        layout: [
+          { blockType: 'bespokeFigure', figure: 'streak-dash-anatomy-v1', props: { tail: 3 } },
+        ],
+      }),
+    ).rejects.toThrow(/layout\.0\.props \(tail: Too big/)
+    await expect(
+      save({ layout: [{ blockType: 'bespokeFigure', figure: 'nope-v1' }] }),
+    ).rejects.toThrow(/layout\.0\.figure \(must be a registered figure id/)
   })
 })

@@ -2,6 +2,7 @@ import type { JSONField } from 'payload'
 import { z } from 'zod'
 import { chartSpecSchema } from './chart'
 import { diagramSpecSchema } from './diagram'
+import { explorableSpecSchema } from './explorable'
 
 /**
  * The spec schemas as JSON Schema, for Payload's `json` field. One definition
@@ -26,3 +27,4 @@ const fieldSchema = (name: string, schema: z.ZodType): NonNullable<JSONField['js
 
 export const chartSpecJsonSchema = fieldSchema('chart-spec', chartSpecSchema)
 export const diagramSpecJsonSchema = fieldSchema('diagram-spec', diagramSpecSchema)
+export const explorableSpecJsonSchema = fieldSchema('explorable-spec', explorableSpecSchema)

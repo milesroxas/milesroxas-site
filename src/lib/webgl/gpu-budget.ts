@@ -24,7 +24,7 @@
  * preparation"), not measured capacity.
  */
 
-export type GpuLeaseKind = 'streak' | 'lens' | 'leak' | 'gallery' | 'plate' | 'backdrop'
+export type GpuLeaseKind = 'streak' | 'lens' | 'leak' | 'gallery' | 'plate' | 'backdrop' | 'figure'
 
 /** Live contexts admitted across the whole document. */
 export const GPU_LIVE_CEILING = 3
@@ -35,6 +35,8 @@ export const STREAK_KIND_CEILING = 1
 /** Per-kind caps; a kind without one is bounded only by the total. */
 const GPU_KIND_CEILINGS: Partial<Record<GpuLeaseKind, number>> = {
   streak: STREAK_KIND_CEILING,
+  // An explorable past the ceiling keeps its live SVG view, which still turns and tunes.
+  figure: 2,
 }
 
 /**

@@ -56,6 +56,11 @@ full                → only when Miles asks
 - **Video text:** at least 44px in the 1080px design. `small` shows the video at 448px, so 44px lands at about 18px on screen.
 - **Video copy:** real strings only. Brief each video agent with the exact copy it may use, because an agent fills any gap with made-up numbers.
 
+## Figures
+
+- **Any chart, diagram, explorable or interactive figure goes through miles-site-figures.** Load it before you write a spec. It starts each spec from an example, runs `pnpm figure check`, and has you look at `pnpm figure shot`. A spec written by hand skips the checks, and those checks exist because past figures went wrong.
+- **A figure goes right after the paragraph that sets up its question,** in the same section, the same way media does.
+
 ## Feature tabs
 
 - **Every tab needs a visual.** The panel is a fixed 16:9 frame, so a tab with nothing in it shows an empty box. Use `media`, or set `visualType: "streakField"` with `shader: { studio: 5, seed: <new> }`.

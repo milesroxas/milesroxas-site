@@ -33,6 +33,8 @@ const blockRevealVariants = {
   cta: 'frame',
   ctaLink: 'intro',
   diagram: 'underMedia',
+  explorable: 'underMedia',
+  bespokeFigure: 'underMedia',
 
   faq: 'intro',
   featureHeadingOffset: 'intro',

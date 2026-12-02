@@ -1,8 +1,10 @@
 # Figures and long-form authoring
 
-Charts and diagrams as CMS blocks an agent can write as validated text, plus Markdown input for prose. A team agent drafts over the `milesroxas-cms` MCP server ([mcp.md](mcp.md)); a person reviews in live preview and publishes.
+Charts, diagrams and interactive 3D explorables as CMS blocks an agent can write as validated text, bespoke coded figures a CMS row picks by id, plus Markdown input for prose. A team agent drafts over the `milesroxas-cms` MCP server ([mcp.md](mcp.md)); a person reviews in live preview and publishes.
 
-Ported from sas-site (`~/SITES/sas-site`) in [composer-roadmap.md](archive/composer-roadmap.md) Phase 8, minus its bespoke figures.
+Charts and diagrams were ported from sas-site (`~/SITES/sas-site`) in [composer-roadmap.md](archive/composer-roadmap.md) Phase 8. Explorables are new here; bespoke figures were ported later, with sas-site's two Streak figures as the first entries.
+
+Agents make figures through the `miles-site-figures` skill (`.agents/skills/miles-site-figures`) and the `pnpm figure` toolkit below, never from a blank spec.
 
 The principle: model the author's mental model, and the author is an LLM. It is reliable when it writes a constrained spec and a validator answers with precise errors. It is unreliable when it places pixels. So a spec says what, never where, and the renderer owns layout, palette, type and motion.
 
@@ -10,7 +12,7 @@ The principle: model the author's mental model, and the author is an LLM. It is 
 
 | Piece | File | Owns |
 | --- | --- | --- |
-| Spec schemas | `src/features/figures/spec/` | `chart.ts`, `diagram.ts` (zod), `limits.ts` (every ceiling, stated once), `read.ts` (the one parser), `json-schema.ts` (the same schemas as JSON Schema for the admin editor, `payload-types` and MCP) |
+| Spec schemas | `src/features/figures/spec/` | `chart.ts`, `diagram.ts`, `explorable.ts` (zod), `expression.ts` (the explorable math language), `limits.ts` (every ceiling, stated once), `read.ts` (the one parser), `json-schema.ts` (the same schemas as JSON Schema for the admin editor, `payload-types` and MCP) |
 | Save-time layout | `src/features/figures/layout/` | `graph.ts` (ELK, flow and state), `sequence.ts` and `timeline.ts` (arithmetic, computed at render), `index.ts` (`LAYOUT_VERSION`, spec hash, budget, `currentLayout`) |
 | Renderers | `src/features/figures/ui/` | `figure-frame.tsx` (shared shell), `canvas.ts` (how a drawing sizes to its frame), `text-lines.tsx` (the one way SVG type is set), `chart/` (model, table, legend, lazy canvas), `diagram/` (server SVG) |
 | Blocks | `src/blocks/figures/` | `chart` and `diagram` configs and components, `shared.ts` (frame fields), `spec-field.ts`, `Shell.tsx` (band, container, grid) |
@@ -18,13 +20,16 @@ The principle: model the author's mental model, and the author is an LLM. It is 
 | Markdown input | `src/fields/markdownInput.ts` | The write-only `markdown` and `replace` pair |
 | Code block | `src/blocks/Code/` | One config, offered inline in a post body and in the Section run; the listing itself is the `components/ui/code-block.tsx` surface, whose `code-block-languages.ts` adds GLSL and shell |
 | Series colors and motion | `src/app/(frontend)/globals.css`, section "Figures" | `--figure-1..4`, `--figure-reference`, the diagram entrance, the chart canvas fade, the data disclosure |
-| Corpus | `src/features/figures/corpus.ts` | Eight charts and eight diagrams: fixtures for stories and tests |
+| Explorable renderer | `src/features/figures/ui/explorable/` | `model.ts` (pure: compiled expressions, world mapping, camera, axis labels), `store.ts` (params, camera, tour), `explorable-svg.tsx` (server poster and live fallback), `explorable-canvas.tsx` (lazy WebGL chunk), `explorable-ui.tsx` (stage, key, tour, controls, readout), `contours.ts` |
+| Bespoke figures | `src/features/figures/bespoke/` | `definitions.ts` (ids, props schemas, text alternatives; server-safe), `registry.tsx` (one lazy chunk per figure), `figures/` (the components) |
+| Authoring | `src/features/figures/authoring.ts`, `scripts/figure.ts`, `scripts/figure-shot.ts`, `src/app/(frontend)/figure-lab/` | The check the CLI and the lab share, the `pnpm figure` CLI, the dev-only preview route |
+| Corpus | `src/features/figures/corpus.ts`, `explorable-corpus.ts` | Eight charts, eight diagrams and six explorables: fixtures for stories and tests, and the examples every new figure starts from |
 
 Import the server-safe surface from `@/features/figures` (no React). Renderers import from `@/features/figures/ui/...` directly.
 
 ## Where the blocks are offered
 
-Chart and Diagram (group: Figures) and Code (group: Text) sit in the shared Section-nestable run (`src/blocks/shared/section-blocks.ts`), so Pages, Posts and Works offer them inside a Section and at the top level. `figureBlocks` names the pair for a surface that builds its run by hand. `plugins/figures` finds the collections that offer them by slug, so a new surface needs no registration.
+Chart, Diagram, Explorable and Bespoke figure (group: Figures) and Code (group: Text) sit in the shared Section-nestable run (`src/blocks/shared/section-blocks.ts`), so Pages, Posts and Works offer them inside a Section and at the top level. `figureBlocks` names the four for a surface that builds its run by hand. `plugins/figures` finds the collections that offer them by slug, so a new surface needs no registration.
 
 A figure's attribution group is `dataSource`, not `source`, following sas-site, where `source` is the story-copy select of a story-capable block. There are no story blocks here, so the name is only kept so the two sites' specs and MCP rules read the same.
 
@@ -75,9 +80,41 @@ Bump `LAYOUT_VERSION` when node metrics, spacing or routing change. Stored geome
 
 Budget: the largest legal graph (every node and edge slot used, every edge labelled) lays out in about 40ms; the budget is 2000ms. ELK runs in-process and cannot be interrupted, so the spec ceilings are what bound the work. The budget is a tripwire: over it, the save fails and nothing is stored.
 
-## Bespoke figures: not ported
+## Explorables
 
-sas-site has a third figure block whose drawing is code and whose CMS row is an id plus a few props (`bespokeFigure`, `features/figures/registry/`). Its registry holds sas-site's own figures, so porting it would have brought an empty block. Both spec kinds carry the whole surface here. Adding it later is additive: the registry, the block config and the plugin's third branch, nothing else.
+An explorable is a 3D scene the reader turns and tunes: layers (a surface `z = f(x, y)`, a parametric curve, points in groups, bars, a path that iterates over a surface, an arrow field), up to six sliders (`params`) every expression can read, labelled markers with a live readout, and a guided tour whose stops ease the sliders, the camera and the visible layers. A stop is absolute: a param it does not set returns to its own value, so a stop looks the same whichever stop the reader came from. The spec says what; the renderer owns the camera framing, palette, lighting, type, controls and motion. Read the schema (`pnpm figure schema explorable`) for the fields and limits.
+
+Expressions are data, not code: `expression.ts` parses arithmetic, comparisons, a ternary and a fixed function list (`pnpm figure functions`) into closures. Nothing is `eval`ed, so a spec saved by an agent cannot run code on the page. Every name an expression reads is checked on save against the variables its field offers and the param ids.
+
+How it loads:
+
+- The server renders the whole figure: the frame, the tour, the sliders at their starting values and an SVG poster of the scene drawn with the same model and camera as the WebGL view. That poster is the figure without JavaScript, and the settings table in the data disclosure is the figure for a crawler and Ask.
+- Near the viewport the client takes a GPU lease (`figure` kind, ceiling 2 in `gpu-budget.ts`) and fetches the WebGL chunk (`three`, R3F). The canvas fades in over the poster without moving a line. A figure past the ceiling, without WebGL or on a weak GPU keeps the SVG view live: it still turns, tunes and tours.
+- The canvas draws on demand (`frameloop="demand"`): a dragged slider or a turned camera costs one frame, a figure at rest costs none. Geometry is rebuilt in place and disposed with its owner.
+- Drag turns the scene, hover reads values, Ctrl and scroll zooms; the arrow keys turn it when the stage has focus. Under reduced motion tour stops jump instead of easing.
+
+## Bespoke figures
+
+A figure whose drawing is code and whose CMS row is an id plus a few props (`bespokeFigure`). Take one only when no spec can show the idea: it ships with a deploy and a person reviews its code. `definitions.ts` holds each id's label, props schema and default text alternative; it is server-safe, so the plugin validates props without loading a component. `registry.tsx` imports each figure lazily, so a page ships only the figures it renders. Each renders on the server at its starting props, which is the view before and without JavaScript. Sliders use `FigureControl`, the same control the explorables use.
+
+Ids end in `-vN`. Changing what a figure means takes a new version, never an edit in place, because a published row still names the old one. `pnpm figure new <name-v1> --label "<text>"` scaffolds the component, definition, registry entry and story.
+
+## The toolkit
+
+```
+pnpm figure list                        kinds, examples, bespoke ids and their props
+pnpm figure example <name> --out .figures/<name>.json
+pnpm figure check <file.json>...        errors (block the save) and warnings (review notes)
+pnpm figure schema <chart|diagram|explorable>
+pnpm figure functions                   the explorable expression language
+pnpm figure shot <name> [--page <path>] PNGs of every tour stop, dark and phone, from the dev server
+pnpm figure add <name> --post <id|slug> --after "<phrase>"   into a LOCAL post, as a draft
+pnpm figure new <name-v1> --label "<text>"
+```
+
+`check` runs the schemas the CMS saves through, the house style the MCP server enforces, the brand voice lint over the figure's copy (`miles-brand-content`), and quality warnings a schema cannot express (an unused slider, a tour stop that changes nothing, a layer that leaves the z domain at a tour stop, a short text alternative). A block that passes it saves. Drafts live in `.figures/` (git-ignored); the dev server shows one at `/figure-lab/<name>` through the same block component and reveal a post uses, with the check above it. The route is a `.dev.tsx` file, so production builds never contain it.
+
+`figure add` exists because the MCP server writes to production: until a release with a new block is live there, the local database is the only place to see a figure inside a real post. It refuses any database but local Docker.
 
 Every new spec option needs two real figures that require it.
 
@@ -126,4 +163,4 @@ Adding an image and what an authoring key needs are the same here as for every o
 
 ## Acceptance corpus and what is still open
 
-`corpus.ts` holds eight charts and eight diagrams, the fixtures every story and test runs. Every kind, both orientations, every x type, reference series, annotations, groups, dashed and animated edges, self messages and eras appear at least once, so they exercise the whole spec surface. The shapes are real; the numbers are illustrative (they were written for sas-site's Streak Field write-up). No figure has been authored into real content yet.
+`explorable-corpus.ts` holds six explorables (gradient descent, wave interference, hidden clusters, curl versus gradient, weekly load, a Lissajous curve) that between them use every layer kind. `corpus.ts` holds eight charts and eight diagrams, the fixtures every story and test runs. Every kind, both orientations, every x type, reference series, annotations, groups, dashed and animated edges, self messages and eras appear at least once, so they exercise the whole spec surface. The shapes are real; the numbers are illustrative (they were written for sas-site's Streak Field write-up). No figure has been authored into real content yet.

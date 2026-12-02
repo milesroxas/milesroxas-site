@@ -11,8 +11,10 @@ import { Faq } from '@/blocks/faq/config'
 import { FeatureHeadingOffset } from '@/blocks/feature/HeadingOffset/config'
 import { FeatureImageStatement } from '@/blocks/feature/ImageStatement/config'
 import { FeatureTabs } from '@/blocks/feature/Tabs/config'
+import { BespokeFigureBlockConfig } from '@/blocks/figures/bespoke/config'
 import { Chart } from '@/blocks/figures/chart/config'
 import { Diagram } from '@/blocks/figures/diagram/config'
+import { Explorable } from '@/blocks/figures/explorable/config'
 import { FullMedia } from '@/blocks/full-media/config'
 import { ImagePair } from '@/blocks/image-pair/config'
 import { InsightList } from '@/blocks/insight-list/config'
@@ -30,7 +32,7 @@ import { YouTube } from '@/blocks/youtube/config'
  * by hand takes the same pair. `plugins/figures` finds the collections that
  * offer them by slug, so a new surface needs no registration.
  */
-export const figureBlocks: Block[] = [Chart, Diagram]
+export const figureBlocks: Block[] = [Chart, Diagram, Explorable, BespokeFigureBlockConfig]
 
 /**
  * The Section-nestable run, ported from sas-site (docs/archive/composer-roadmap.md,

@@ -49,6 +49,7 @@ import * as migration_20261119_182549_media_list_block from './20261119_182549_m
 import * as migration_20261119_184153_cta_link_block from './20261119_184153_cta_link_block';
 import * as migration_20261119_192439_posts_index_global from './20261119_192439_posts_index_global';
 import * as migration_20261119_214034_cta_link_page_media from './20261119_214034_cta_link_page_media';
+import * as migration_20261202_215624_explorable_bespoke_figures from './20261202_215624_explorable_bespoke_figures';
 
 export const migrations = [
   {
@@ -304,6 +305,11 @@ export const migrations = [
   {
     up: migration_20261119_214034_cta_link_page_media.up,
     down: migration_20261119_214034_cta_link_page_media.down,
-    name: '20261119_214034_cta_link_page_media'
+    name: '20261119_214034_cta_link_page_media',
+  },
+  {
+    up: migration_20261202_215624_explorable_bespoke_figures.up,
+    down: migration_20261202_215624_explorable_bespoke_figures.down,
+    name: '20261202_215624_explorable_bespoke_figures'
   },
 ];

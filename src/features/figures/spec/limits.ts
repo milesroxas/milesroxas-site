@@ -15,6 +15,20 @@ export const FIGURE_LIMITS = {
   id: 40,
   chart: { annotations: 6, rows: 500, series: 4 },
   diagram: { actors: 8, edges: 80, eras: 6, events: 20, groups: 8, messages: 30, nodes: 40 },
+  explorable: {
+    bars: 400,
+    body: 400,
+    layers: 6,
+    markers: 8,
+    params: 6,
+    pathSteps: 200,
+    points: 1500,
+    resolution: 128,
+    samples: 600,
+    steps: 8,
+    ticks: 12,
+    vectorDensity: 16,
+  },
 } as const
 
 /** The one spec version that exists. Bump with a content migration, never in place. */

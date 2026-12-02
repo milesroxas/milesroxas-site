@@ -55,3 +55,6 @@ scripts/snapshots/
 
 # Elyx design project (local design source, not versioned)
 /milesroxas/
+
+# Figure drafts (pnpm figure example --out .figures/<name>.json, shown at /figure-lab/<name>)
+/.figures/
