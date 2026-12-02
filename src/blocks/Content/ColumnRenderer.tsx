@@ -53,13 +53,16 @@ const renderSectionHeading = (sectionHeading: Column['sectionHeading']) => {
   if (!sectionHeading?.content) return null
 
   const { align, eyebrow, size, content: sectionContent } = sectionHeading
+  // The eyebrow names the section when the copy under it has no heading of its own, so the
+  // cards' h3 titles sit under an h2 rather than straight under the page's h1.
+  const Eyebrow = sectionContent.root.children.some((node) => node.type === 'heading') ? 'p' : 'h2'
 
   return (
     <div className={getSectionHeadingAlignClasses(align)}>
       {eyebrow && (
-        <p className={cn('text-accent mb-4', getSectionHeadingSizeClasses(size, align))}>
+        <Eyebrow className={cn('text-accent mb-4', getSectionHeadingSizeClasses(size, align))}>
           {eyebrow}
-        </p>
+        </Eyebrow>
       )}
       <RichText
         data={sectionContent}

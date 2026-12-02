@@ -112,8 +112,6 @@ const DownloadState = ({
 )
 
 const buildMeta = (b: Build) => [b.label, b.ext, b.size].filter(Boolean).join(' / ')
-const buildLabel = (p: Platform, b: Build) =>
-  `Download for ${p.name}, ${b.label}${b.size ? ` (${b.ext}, ${b.size})` : ` (${b.ext})`}`
 
 /** Apple silicon / Intel: a radio group with a sliding plate, arrow keys move it. */
 function ArchSwitch({ value, onChange }: { value: Arch; onChange: (a: Arch) => void }) {
@@ -217,7 +215,6 @@ export function DownloadActions({
     const done = started === keyOf(p, b)
     return (
       <a
-        aria-label={buildLabel(p, b)}
         className="pressable border-border hover:border-foreground flex min-h-14 items-center gap-3 rounded-md border px-4 py-3"
         href={b.url}
         key={p.id}
@@ -225,7 +222,10 @@ export function DownloadActions({
       >
         <BrandMark id={p.id} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-base/snug">{p.name}</span>
+          <span className="text-base/snug">
+            <span className="sr-only">Download for </span>
+            {p.name}
+          </span>
           <span className={cn(metaClassName, 'text-muted-foreground')}>{buildMeta(b)}</span>
         </span>
         <span className="text-muted-foreground">
@@ -242,7 +242,6 @@ export function DownloadActions({
     primary = (
       <>
         <a
-          aria-label={buildLabel(mine, b)}
           className="pressable group bg-foreground text-background focus-visible:outline-foreground flex min-h-20 items-center gap-4 rounded-md px-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2"
           href={b.url}
           onClick={() => start(mine, b)}

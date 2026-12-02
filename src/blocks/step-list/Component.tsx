@@ -36,7 +36,8 @@ export const StepListBlock: React.FC<StepListBlockProps> = ({ bare, steps, textS
                 {ordinalLabel(index)}
               </span>
               <div className="flex flex-col gap-2">
-                <h3 className={type.title}>{step.title}</h3>
+                {/* h2: a Section paints no heading of its own, so an h3 here can skip a level. */}
+                <h2 className={type.title}>{step.title}</h2>
                 {/* Two lines tall at least, so titles line up across the row. */}
                 <p
                   className={cn(

@@ -487,7 +487,7 @@
 
   /* Override section heading styles with direct and specific selectors */
   /* Base size */
-  p.section-heading-base {
+  :is(p, h2).section-heading-base {
     @apply text-base leading-normal font-normal;
   }
 
@@ -508,7 +508,7 @@
   }
 
   /* Large size */
-  p.section-heading-lg {
+  :is(p, h2).section-heading-lg {
     @apply text-base leading-normal font-normal;
   }
 
@@ -529,7 +529,7 @@
   }
 
   /* Extra large size */
-  p.section-heading-xl {
+  :is(p, h2).section-heading-xl {
     @apply w-full max-w-none text-3xl leading-normal;
   }
 
