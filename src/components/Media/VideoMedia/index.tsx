@@ -2,6 +2,7 @@
 
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
+import { preload } from 'react-dom'
 import { getMediaUrl } from '@/utilities/getMediaURL'
 import { streamPosterUrl } from '@/utilities/streamPoster'
 import { cn } from '@/utilities/ui'
@@ -322,9 +323,13 @@ export const VideoMedia: React.FC<VideoProps> = (props) => {
 
   if (!resource || typeof resource !== 'object') return null
 
+  const poster = posterUrlFor(resource, priority, posterWidth)
+  // A priority poster is the page's LCP; `<video poster>` alone is fetched at low priority.
+  if (priority && poster) preload(poster, { as: 'image', fetchPriority: 'high' })
+
   return (
     <video
-      poster={posterUrlFor(resource, priority, posterWidth)}
+      poster={poster}
       autoPlay={eager}
       // `fill` covers the caller's aspect frame, as ImageMedia's fill image does.
       className={cn(fill && 'absolute inset-0 size-full object-cover', videoClassName)}

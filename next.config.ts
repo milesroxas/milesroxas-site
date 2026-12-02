@@ -189,4 +189,21 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const payloadConfig = withPayload(nextConfig, { devBundleServerPackages: false })
+const payloadHeaders = payloadConfig.headers
+
+// withPayload sends `Critical-CH: Sec-CH-Prefers-Color-Scheme` on every path for the admin's
+// theme. On the public site Chrome answers it by restarting a first visit's navigation (a
+// synthetic 307, one extra round trip before any byte of HTML), and the matching `Vary`
+// splits the page cache. Only the admin reads the hint, so the rule stays there.
+export default {
+  ...payloadConfig,
+  async headers() {
+    const rules = (await payloadHeaders?.()) ?? []
+    return rules.map((rule) =>
+      rule.headers.some((header) => header.key === 'Critical-CH')
+        ? { ...rule, source: '/admin/:path*' }
+        : rule,
+    )
+  },
+} satisfies NextConfig
