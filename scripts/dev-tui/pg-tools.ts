@@ -132,6 +132,10 @@ export async function localDropAndCreateDb(db: string): Promise<void> {
  * Parallel restore needs a seekable archive, so the dump is copied into the
  * container rather than piped over stdin. `--exit-on-error` keeps the strictness
  * `ON_ERROR_STOP=1` gave the old plain-SQL path.
+ *
+ * Neon's dumps set a `pg_attver` column option that stock Postgres rejects, so
+ * the schema (pre-data) goes through psql with those statements dropped; data
+ * and indexes then restore in parallel as before.
  */
 export async function localRestoreFromDumpDir(db: string, dumpDir: string): Promise<void> {
   await execa(
@@ -144,14 +148,27 @@ export async function localRestoreFromDumpDir(db: string, dumpDir: string): Prom
     timeout: 600_000,
   })
 
+  const run = async (args: string[]) => {
+    const r = await execa('docker', ['compose', 'exec', '-T', 'postgres', ...args], {
+      cwd: PROJECT_ROOT,
+      timeout: 600_000,
+      reject: false,
+    })
+    if (r.exitCode !== 0) {
+      throw new Error(r.stderr || r.stdout || `${args[0]} exited with ${r.exitCode}`)
+    }
+  }
+
   try {
-    const r = await execa(
-      'docker',
-      [
-        'compose',
-        'exec',
-        '-T',
-        'postgres',
+    await run([
+      'bash',
+      '-o',
+      'pipefail',
+      '-c',
+      `pg_restore --no-owner --no-acl --section=pre-data -f - ${CONTAINER_RESTORE_PATH} | grep -vE '^ALTER TABLE .* SET \\(pg_attver=[0-9]+\\);$' | psql -q -U postgres -d "${db}" -v ON_ERROR_STOP=1`,
+    ])
+    for (const section of ['data', 'post-data']) {
+      await run([
         'pg_restore',
         '-U',
         'postgres',
@@ -160,18 +177,11 @@ export async function localRestoreFromDumpDir(db: string, dumpDir: string): Prom
         '--no-owner',
         '--no-acl',
         '--exit-on-error',
+        `--section=${section}`,
         '-j',
         String(RESTORE_JOBS),
         CONTAINER_RESTORE_PATH,
-      ],
-      {
-        cwd: PROJECT_ROOT,
-        timeout: 600_000,
-        reject: false,
-      },
-    )
-    if (r.exitCode !== 0) {
-      throw new Error(r.stderr || r.stdout || `pg_restore exited with ${r.exitCode}`)
+      ])
     }
   } finally {
     await execa(
