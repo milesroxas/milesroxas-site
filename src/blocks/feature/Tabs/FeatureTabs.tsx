@@ -245,6 +245,8 @@ export const FeatureTabs: React.FC<FeatureTabsProps> = ({
   const copyRef = useCopyIn(active)
   /** Below `md` the copy opens in a bottom sheet from a list of rows instead of under the keys. */
   const [sheetOpen, setSheetOpen] = useState(false)
+  /** The drawer renders only on phones, once idle or on first tap, so wider screens never fetch it. */
+  const [sheetMounted, setSheetMounted] = useState(false)
   const sheetCopyRef = useCopyIn(active)
   const { listRef, seamRef } = useSeam(active)
   const id = useId()
@@ -274,7 +276,10 @@ export const FeatureTabs: React.FC<FeatureTabsProps> = ({
   // The sheet only opens below `md`; fetch it there once idle so the first tap opens at once.
   useEffect(() => {
     if (window.matchMedia('(min-width: 48rem)').matches) return
-    return whenIdle(preloadDrawer)
+    return whenIdle(() => {
+      preloadDrawer()
+      setSheetMounted(true)
+    })
   }, [])
 
   // A sheet left open while the viewport grows past `md` would hide copy the page now shows inline.
@@ -310,6 +315,7 @@ export const FeatureTabs: React.FC<FeatureTabsProps> = ({
   }
   const openSheet = (to: number) => {
     choose(to)
+    setSheetMounted(true)
     setSheetOpen(true)
   }
   const go = (to: number) => {
@@ -598,62 +604,64 @@ export const FeatureTabs: React.FC<FeatureTabsProps> = ({
         </div>
       </Container>
 
-      <Drawer onOpenChange={setSheetOpen} open={sheetOpen}>
-        <DrawerContent aria-describedby={undefined} className="max-h-[85dvh] md:hidden">
-          <div
-            className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-4 pt-4 pb-6"
-            ref={sheetCopyRef}
-          >
-            <div className="flex flex-col gap-3" key={tab.id ?? active}>
-              <span className={meta} data-tab-copy>
-                {pad2(active)} / {tab.title}
-              </span>
-              <DrawerTitle asChild className={cn(type.heading, 'font-light text-balance')}>
-                <h3 data-tab-copy>{tab.heading}</h3>
-              </DrawerTitle>
-              {tab.description ? (
-                <div className="text-muted-foreground text-pretty" data-tab-copy>
-                  <RichText
-                    className={type.body}
-                    data={tab.description}
-                    enableGutter={false}
-                    enableProse={false}
-                  />
-                </div>
+      {sheetMounted && (
+        <Drawer onOpenChange={setSheetOpen} open={sheetOpen}>
+          <DrawerContent aria-describedby={undefined} className="max-h-[85dvh] md:hidden">
+            <div
+              className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-4 pt-4 pb-6"
+              ref={sheetCopyRef}
+            >
+              <div className="flex flex-col gap-3" key={tab.id ?? active}>
+                <span className={meta} data-tab-copy>
+                  {pad2(active)} / {tab.title}
+                </span>
+                <DrawerTitle asChild className={cn(type.heading, 'font-light text-balance')}>
+                  <h3 data-tab-copy>{tab.heading}</h3>
+                </DrawerTitle>
+                {tab.description ? (
+                  <div className="text-muted-foreground text-pretty" data-tab-copy>
+                    <RichText
+                      className={type.body}
+                      data={tab.description}
+                      enableGutter={false}
+                      enableProse={false}
+                    />
+                  </div>
+                ) : null}
+              </div>
+              {sampleList}
+              {tab.caption ? (
+                <p className="text-muted-foreground text-sm" data-tab-copy>
+                  {tab.caption}
+                </p>
               ) : null}
             </div>
-            {sampleList}
-            {tab.caption ? (
-              <p className="text-muted-foreground text-sm" data-tab-copy>
-                {tab.caption}
-              </p>
-            ) : null}
-          </div>
-          <nav
-            aria-label="Step through tabs"
-            className="border-foreground/15 grid grid-cols-2 border-t pb-[env(safe-area-inset-bottom,0px)]"
-          >
-            <button
-              className={stepClass}
-              disabled={!prev}
-              onClick={() => choose(active - 1)}
-              type="button"
+            <nav
+              aria-label="Step through tabs"
+              className="border-foreground/15 grid grid-cols-2 border-t pb-[env(safe-area-inset-bottom,0px)]"
             >
-              <ArrowLeft aria-hidden className="size-4 shrink-0" />
-              <span className="truncate">{prev ? prev.title : 'Previous'}</span>
-            </button>
-            <button
-              className={cn(stepClass, 'border-foreground/15 justify-end border-l')}
-              disabled={!next}
-              onClick={() => choose(active + 1)}
-              type="button"
-            >
-              <span className="truncate">{next ? next.title : 'Next'}</span>
-              <ArrowRight aria-hidden className="size-4 shrink-0" />
-            </button>
-          </nav>
-        </DrawerContent>
-      </Drawer>
+              <button
+                className={stepClass}
+                disabled={!prev}
+                onClick={() => choose(active - 1)}
+                type="button"
+              >
+                <ArrowLeft aria-hidden className="size-4 shrink-0" />
+                <span className="truncate">{prev ? prev.title : 'Previous'}</span>
+              </button>
+              <button
+                className={cn(stepClass, 'border-foreground/15 justify-end border-l')}
+                disabled={!next}
+                onClick={() => choose(active + 1)}
+                type="button"
+              >
+                <span className="truncate">{next ? next.title : 'Next'}</span>
+                <ArrowRight aria-hidden className="size-4 shrink-0" />
+              </button>
+            </nav>
+          </DrawerContent>
+        </Drawer>
+      )}
     </Section>
   )
 }
