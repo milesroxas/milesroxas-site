@@ -1,10 +1,5 @@
-import {
-  colorSlotDemand,
-  EXPLORABLE_VARIABLES,
-  type ExplorableLayer,
-  type ExplorableSpec,
-  slotMap,
-} from '../../spec/explorable'
+import type { ExplorableLayer, ExplorableSpec } from '../../spec/explorable'
+import { colorSlotDemand, EXPLORABLE_VARIABLES, slotMap } from '../../spec/explorable-slots'
 import { compileExpression, type Evaluate, type ExpressionSource } from '../../spec/expression'
 
 /**

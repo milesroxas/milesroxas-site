@@ -14,7 +14,7 @@ import { typeScale } from '@/blocks/shared/typography'
 import { Container } from '@/components/Container'
 import { VideoMedia, warmVideo } from '@/components/Media/VideoMedia'
 import RichText from '@/components/RichText'
-import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer'
+import { Drawer, DrawerContent, DrawerTitle, preloadDrawer } from '@/components/ui/drawer-lazy'
 import { VideoPlayer } from '@/components/VideoPlayer'
 import { loopSource } from '@/components/VideoPlayer/loop'
 import { Visual } from '@/components/Visual'
@@ -29,6 +29,7 @@ import { cloudflareImageLoader, isCloudflareImageUrl } from '@/utilities/cloudfl
 import { getMediaUrl } from '@/utilities/getMediaURL'
 import { streamPosterUrl } from '@/utilities/streamPoster'
 import { cn } from '@/utilities/ui'
+import { whenIdle } from '@/utilities/whenIdle'
 import { AIM_TUNING, PIXEL_PAINT } from './look'
 import { type LiveLayer, type PaintSource, PixelPaint } from './PixelPaint'
 
@@ -269,6 +270,12 @@ export const FeatureTabs: React.FC<FeatureTabsProps> = ({
       if (video) warmVideo(video)
     }
   }, [mounted, live, epochs])
+
+  // The sheet only opens below `md`; fetch it there once idle so the first tap opens at once.
+  useEffect(() => {
+    if (window.matchMedia('(min-width: 48rem)').matches) return
+    return whenIdle(preloadDrawer)
+  }, [])
 
   // A sheet left open while the viewport grows past `md` would hide copy the page now shows inline.
   useEffect(() => {

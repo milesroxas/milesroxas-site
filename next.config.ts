@@ -182,6 +182,8 @@ const nextConfig: NextConfig = {
 
   // Optional experimental cache for Turbopack. Test before adopting widely.
   experimental: {
+    // The `radix-ui` barrel ships every primitive (OTP field, menubar, toolbar...) to every page.
+    optimizePackageImports: ['radix-ui'],
     // Turbopack filesystem caching for better performance (Next.js 16+)
     // Enable after testing to ensure stability
     // turbopackFileSystemCacheForDev: true,

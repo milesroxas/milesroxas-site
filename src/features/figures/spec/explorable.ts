@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { colorSlotDemand, EXPLORABLE_VARIABLES, slotMap, type Variable } from './explorable-slots'
 import {
   compileExpression,
   describeExpressionError,
@@ -17,15 +18,7 @@ import { duplicateIndexes, id, label, type Report, reporter, specVersion } from 
 
 const LIMITS = FIGURE_LIMITS.explorable
 
-/** Scope slots every compiled expression reads from. Params follow, in spec order. */
-export const EXPLORABLE_VARIABLES = ['x', 'y', 'z', 't', 'i', 'dzdx', 'dzdy'] as const
-type Variable = (typeof EXPLORABLE_VARIABLES)[number]
-
-export const slotMap = (variables: readonly Variable[], paramIds: readonly string[]) =>
-  new Map<string, number>([
-    ...variables.map((name) => [name, EXPLORABLE_VARIABLES.indexOf(name)] as const),
-    ...paramIds.map((name, index) => [name, EXPLORABLE_VARIABLES.length + index] as const),
-  ])
+export { colorSlotDemand, EXPLORABLE_VARIABLES, slotMap }
 
 const expression = (what: string) =>
   z
@@ -458,13 +451,6 @@ const checkLayers = (spec: Shape, report: Report): Set<string> => {
       use(checkExpression(spec, marker[key], CONTEXTS.marker, at(key), report))
   }
   return used
-}
-
-/** Series slots: a height-shaded surface takes none, a grouped points layer one per group. */
-export const colorSlotDemand = (layer: ExplorableLayer): number => {
-  if (layer.type === 'surface' && (layer.shading ?? 'height') === 'height') return 0
-  if (layer.type === 'points' && layer.groups?.length) return layer.groups.length
-  return 1
 }
 
 const checkTour = (spec: Shape, report: Report) => {
