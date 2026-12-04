@@ -21,7 +21,7 @@ Media may start as soon as the outline gate closes, beside draft and edit, becau
 
 ## Files
 
-Vault: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Miles/`. One folder per work: `Portfolio/Works/<Project>/`, where `<Project>` is the product or client name as Miles says it ("Carbon Signal"). Create the folders when they do not exist.
+Vault: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/`. One folder per work: `Portfolio/Works/<Project>/`, where `<Project>` is the product or client name as Miles says it ("Carbon Signal"). Create the folders when they do not exist.
 
 | File | Frontmatter | Holds |
 | --- | --- | --- |

@@ -6,7 +6,7 @@ The contract every `works` document on milesroxas.com is written, built and revi
 
 | Question | Source | Never restate it here |
 | --- | --- | --- |
-| What must this work prove about Miles? | Positioning reference: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Miles/Portfolio/References /professional-positioning-reference.md` (the folder name ends in a space) | sections 1 to 7 |
+| What must this work prove about Miles? | Positioning reference: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/Portfolio/References /professional-positioning-reference.md` (the folder name ends in a space) | sections 1 to 7 |
 | How does the copy sound, and is each claim true? | `miles-brand-content` (voice, claim ledger, lint) | all of it |
 | How is a work entry shaped and built? | This file | |
 
